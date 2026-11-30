@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fd-find \
     ffmpeg \
     file \
+    fonts-liberation \
     gettext-base \
     git \
     gh \
@@ -36,7 +37,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpci3 \
     libvulkan1 \
     libx11-6 \
+    libreoffice-calc-nogui \
+    libreoffice-writer-nogui \
     lsof \
+    python3-uno \
     mesa-va-drivers \
     mesa-vulkan-drivers \
     libcharon-extra-plugins \

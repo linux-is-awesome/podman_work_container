@@ -43,7 +43,7 @@ Linux only (Debian/Ubuntu, Fedora/RHEL-family, Arch, Atomic/Silverblue). Rootful
 - **Browsers** — Google Chrome, Firefox ESR (host Wayland / GPU / Pulse)
 - **Editors** — VS Code, Cursor (+ `agent` CLI via `work-shell`)
 - **Salesforce** — `sf` / `sfdx` host wrappers → container CLI
-- **Tooling** — mise, pipx, common agent CLIs (`rg`, `fd`, `jq`, …)
+- **Tooling** — mise, pipx, common agent CLIs (`rg`, `fd`, `jq`, …); LibreOffice headless (`soffice` + `python3-uno`) for spreadsheet recalc and office→PDF
 - **Desktop** — `.desktop` launchers + hicolor icons under `/usr/local`
 - **Host bridges** — `host-shell`, `host-terminal`, `work-ngrok`, `work-proxy`, `mise-export` (plus host DBus / SSH agent forwarding)
 
