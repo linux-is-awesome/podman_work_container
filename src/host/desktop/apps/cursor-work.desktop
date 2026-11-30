@@ -3,15 +3,15 @@ Type=Application
 Version=1.0
 Name=Cursor (Work)
 Comment=Cursor from work_container
-Exec=__RUNNER_BIN__ cursor %F
+Exec=__RUNNER_BIN__ cursor --classic %F
 Icon=cursor
 Terminal=false
 Categories=Development;IDE;TextEditor;
 MimeType=application/x-code-workspace;inode/directory;text/plain;
 StartupNotify=true
 StartupWMClass=cursor
-Actions=new-empty-window;
+Actions=agents-window;
 
-[Desktop Action new-empty-window]
-Name=New Empty Window
-Exec=__RUNNER_BIN__ cursor --new-window %F
+[Desktop Action agents-window]
+Name=Open Agents Window
+Exec=__RUNNER_BIN__ cursor --glass %F
