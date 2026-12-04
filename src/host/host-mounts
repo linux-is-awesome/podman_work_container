@@ -17,6 +17,14 @@ add_host_mounts() {
     _mount_args+=("-v" "${runners_dir}/vscode-work-open:/usr/bin/code:ro")
   fi
 
+  if [[ -x "${runners_dir}/vscode-work-alt-open" ]]; then
+    _mount_args+=("-v" "${runners_dir}/vscode-work-alt-open:/usr/local/bin/code-alt:ro")
+    # VS Code setDesktopName() checks this exact path (see out/mainImpl.js).
+    if [[ -f "${runners_dir}/vscode-work-alt.desktop" ]]; then
+      _mount_args+=("-v" "${runners_dir}/vscode-work-alt.desktop:/usr/share/applications/vscode-work-alt.desktop:ro")
+    fi
+  fi
+
   if [[ -x "${runners_dir}/cursor-work-open" ]]; then
     _mount_args+=("-v" "${runners_dir}/cursor-work-open:/usr/bin/cursor:ro")
   fi

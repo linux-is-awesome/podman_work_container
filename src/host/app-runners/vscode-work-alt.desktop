@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VS Code (Work Alt)
+Comment=Stub for VS Code linuxDesktopName existsSync under /usr/share/applications
+Exec=/usr/local/bin/code-alt
+Icon=code-alt
+Terminal=false
+StartupWMClass=vscode-work-alt

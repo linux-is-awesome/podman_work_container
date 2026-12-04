@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Alternate VS Code instance: APP_HOME code-alt-app tree (mostly symlinks to stock
+# /usr/share/code) + isolated Code-Alt profile.
+# Mounted at /usr/local/bin/code-alt. Must exec code-alt-app/code, not this script.
+#
+# Node realpaths symlinked ESM modules, so out/main.js + out/mainImpl.js must be real
+# copies — otherwise import.meta.url resolves under /usr/share/code and stock
+# product.json wins (wmclass stays com.microsoft.VSCode). VS Code then calls
+# setDesktopName only when /usr/share/applications/${linuxDesktopName}.desktop exists
+# (host-mounts binds that file into the container).
+set -euo pipefail
+
+STOCK_ROOT="/usr/share/code"
+APP_ROOT="${XDG_DATA_HOME:-${HOME}/.local/share}/code-alt-app"
+STAMP_FILE="${APP_ROOT}/.stock-stamp"
+DESKTOP_ID="vscode-work-alt"
+USER_DATA="${XDG_CONFIG_HOME:-${HOME}/.config}/Code-Alt"
+EXTENSIONS="${XDG_DATA_HOME:-${HOME}/.local/share}/Code-Alt/extensions"
+
+stock_stamp() {
+  local product="${STOCK_ROOT}/resources/app/product.json"
+  local binary="${STOCK_ROOT}/code"
+  if [[ ! -f "${product}" || ! -f "${binary}" ]]; then
+    echo "missing"
+    return
+  fi
+  stat -c '%Y:%s' "${product}" "${binary}" 2>/dev/null | paste -sd: -
+}
+
+ensure_code_alt_app() {
+  local stamp want
+  if [[ ! -d "${STOCK_ROOT}/resources/app" || ! -f "${STOCK_ROOT}/code" ]]; then
+    echo "code-alt: missing stock install at ${STOCK_ROOT}" >&2
+    exit 1
+  fi
+  want="$(stock_stamp)"
+  if [[ -x "${APP_ROOT}/code" && -f "${STAMP_FILE}" ]]; then
+    stamp="$(cat "${STAMP_FILE}" 2>/dev/null || true)"
+    if [[ "${stamp}" == "${want}" ]]; then
+      return 0
+    fi
+  fi
+
+  echo "code-alt: building ${APP_ROOT} (one-time / after Code upgrade)..." >&2
+  rm -rf "${APP_ROOT}"
+  mkdir -p "${APP_ROOT}"
+
+  # Symlink stock files; copy Electron binary + main entry JS (see header).
+  local rel dir
+  while IFS= read -r -d '' rel; do
+    rel="${rel#./}"
+    [[ -z "${rel}" || "${rel}" == "." ]] && continue
+    if [[ -d "${STOCK_ROOT}/${rel}" && ! -L "${STOCK_ROOT}/${rel}" ]]; then
+      mkdir -p "${APP_ROOT}/${rel}"
+      continue
+    fi
+    dir="$(dirname "${rel}")"
+    mkdir -p "${APP_ROOT}/${dir}"
+    ln -s "${STOCK_ROOT}/${rel}" "${APP_ROOT}/${rel}"
+  done < <(cd "${STOCK_ROOT}" && find . -print0)
+
+  rm -f "${APP_ROOT}/code"
+  cp -a "${STOCK_ROOT}/code" "${APP_ROOT}/code"
+  chmod u+w "${APP_ROOT}/code" 2>/dev/null || true
+
+  rm -f "${APP_ROOT}/resources/app/package.json" "${APP_ROOT}/resources/app/product.json"
+  cp -a "${STOCK_ROOT}/resources/app/package.json" "${APP_ROOT}/resources/app/package.json"
+  cp -a "${STOCK_ROOT}/resources/app/product.json" "${APP_ROOT}/resources/app/product.json"
+  chmod u+w "${APP_ROOT}/resources/app/package.json" "${APP_ROOT}/resources/app/product.json"
+
+  # Real copies so createRequire(import.meta.url) stays under APP_ROOT.
+  local js
+  for js in main.js mainImpl.js; do
+    rm -f "${APP_ROOT}/resources/app/out/${js}"
+    cp -a "${STOCK_ROOT}/resources/app/out/${js}" "${APP_ROOT}/resources/app/out/${js}"
+    chmod u+w "${APP_ROOT}/resources/app/out/${js}" 2>/dev/null || true
+  done
+
+  # Built-in extensions must be real copies too. Symlinked dist/*.js realpath to
+  # /usr/share/code, so the extension host can't match them → nullExtensionDescription
+  # → github-authentication fails (authIssuers proposal) and Copilot never opens a browser.
+  rm -rf "${APP_ROOT}/resources/app/extensions"
+  cp -a "${STOCK_ROOT}/resources/app/extensions" "${APP_ROOT}/resources/app/extensions"
+
+  python3 - "${APP_ROOT}/resources/app/package.json" "${APP_ROOT}/resources/app/product.json" "${DESKTOP_ID}" <<'PY'
+import json, sys
+from pathlib import Path
+
+pkg_path, product_path, desktop_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+desktop_file = f"{desktop_id}.desktop"
+
+# Keep package.json "name" as stock ("Code"). Renaming it breaks built-in
+# auth extensions (github-authentication / copilot) in code-alt-app.
+pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+pkg["desktopName"] = desktop_file
+pkg_path.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+
+product = json.loads(product_path.read_text(encoding="utf-8"))
+# VS Code setDesktopName() only runs when this file exists under /usr/share/applications/.
+product["linuxDesktopName"] = desktop_id
+product_path.write_text(json.dumps(product, indent=2) + "\n", encoding="utf-8")
+PY
+
+  printf '%s\n' "${want}" > "${STAMP_FILE}"
+}
+
+ensure_code_alt_app
+mkdir -p "${USER_DATA}" "${EXTENSIONS}"
+
+exec "${APP_ROOT}/code" \
+  --no-sandbox \
+  --disable-gpu-sandbox \
+  --ozone-platform=wayland \
+  --user-data-dir "${USER_DATA}" \
+  --extensions-dir "${EXTENSIONS}" \
+  "$@"

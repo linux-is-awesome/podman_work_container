@@ -18,6 +18,7 @@ DESKTOP_FILES=(
   google-chrome-work.desktop
   firefox-work.desktop
   vscode-work.desktop
+  vscode-work-alt.desktop
   cursor-work.desktop
   github-desktop-work.desktop
 )
@@ -27,6 +28,7 @@ ICON_FILES=(
   com.google.ChromeDev.svg
   firefox-dev.svg
   code.svg
+  code-alt.svg
   cursor.svg
   github-desktop.svg
 )

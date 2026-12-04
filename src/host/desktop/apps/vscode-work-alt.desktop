@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=VS Code (Work Alt)
+Comment=Alternate Visual Studio Code profile from work_container
+Exec=__RUNNER_BIN__ vscode-work-alt %F
+Icon=code-alt
+Terminal=false
+Categories=Development;IDE;TextEditor;
+MimeType=application/x-code-workspace;inode/directory;text/plain;
+StartupNotify=true
+StartupWMClass=vscode-work-alt
+Actions=new-empty-window;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Exec=__RUNNER_BIN__ vscode-work-alt --new-window %F

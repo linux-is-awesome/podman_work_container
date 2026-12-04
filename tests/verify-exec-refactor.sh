@@ -21,8 +21,8 @@ require_container() {
 
 # --- static checks ---
 for f in host-podman-exec exec-in service-start install host-mounts resolve-paths \
-  app-runners/chrome-work-open app-runners/vscode-work-open app-runners/cursor-work-open \
-  app-runners/github-desktop-work-open wrappers/work-container-app; do
+  app-runners/chrome-work-open app-runners/vscode-work-open app-runners/vscode-work-alt-open \
+  app-runners/cursor-work-open app-runners/github-desktop-work-open wrappers/work-container-app; do
   bash -n "${HOST_SCRIPTS_DIR}/${f}" || { fail "syntax ${f}"; exit 1; }
 done
 pass "bash -n on all critical host scripts"

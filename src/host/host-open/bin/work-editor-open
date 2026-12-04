@@ -14,7 +14,7 @@ Config (container APP_HOME / XDG_CONFIG_HOME):
 
   Template: config/routing/work-editor-routing.conf
 
-Launches via /usr/bin/code and /usr/bin/cursor (app-runners with Wayland flags).
+Launches via /usr/bin/code, /usr/local/bin/code-alt, and /usr/bin/cursor (app-runners).
 """
 from __future__ import annotations
 
@@ -35,6 +35,11 @@ EDITORS = {
         "bin": Path("/usr/bin/code"),
         "cmdline_markers": ("/usr/share/code/code", "/usr/bin/code"),
         "app_config_dir": "Code",
+    },
+    "code-alt": {
+        "bin": Path("/usr/local/bin/code-alt"),
+        "cmdline_markers": ("code-alt-app", "/usr/local/bin/code-alt"),
+        "app_config_dir": "Code-Alt",
     },
 }
 
@@ -77,6 +82,8 @@ def load_routes() -> list[tuple[Path, str]]:
             name = line[1:-1].strip().lower()
             if name == "vscode":
                 name = "code"
+            elif name == "vscode-work-alt":
+                name = "code-alt"
             section = name if name in EDITORS else None
             continue
         if section is None:
