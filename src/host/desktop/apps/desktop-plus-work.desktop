@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Desktop Plus (Work)
+Comment=Desktop Plus (GitHub Desktop fork) from work_container
+Exec=__RUNNER_BIN__ desktop-plus %U
+Icon=desktop-plus-work
+Terminal=false
+Categories=Development;RevisionControl;
+MimeType=x-scheme-handler/x-github-client;x-scheme-handler/x-github-desktop-auth;x-scheme-handler/x-github-desktop-dev-auth;
+StartupNotify=true
+StartupWMClass=desktop-plus

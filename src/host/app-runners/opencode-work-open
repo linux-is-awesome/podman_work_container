@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bind-mounted on /usr/local/bin/opencode-desktop.
+# Must exec the packaged Electron binary, not this script.
+exec /opt/OpenCode/ai.opencode \
+  --no-sandbox \
+  --disable-gpu-sandbox \
+  --ozone-platform=wayland \
+  "$@"

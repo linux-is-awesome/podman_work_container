@@ -106,6 +106,27 @@ RUN curl -fsSL https://mirror.mwt.me/shiftkey-desktop/gpgkey | gpg --dearmor -o 
     && apt-get install -y --no-install-recommends github-desktop \
     && rm -rf /var/lib/apt/lists/*
 
+# Install Desktop Plus (GitHub Desktop fork) from the official apt repo.
+RUN curl -fsSL https://gpg.desktop-plus.org/public.key | gpg --dearmor -o /usr/share/keyrings/desktop-plus.gpg \
+    && echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/desktop-plus.gpg] https://apt.desktop-plus.org/ stable main" > /etc/apt/sources.list.d/desktop-plus.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends desktop-plus \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install OpenCode Desktop from GitHub release .deb (no apt repo).
+ARG OPENCODE_DESKTOP_VERSION=2.4.4
+RUN arch="$(dpkg --print-architecture)" \
+    && case "${arch}" in \
+      amd64) oc_deb="opencode-desktop-linux-amd64.deb" ;; \
+      arm64) oc_deb="opencode-desktop-linux-arm64.deb" ;; \
+      *) echo "Unsupported architecture for OpenCode Desktop: ${arch}" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_DESKTOP_VERSION}/${oc_deb}" -o /tmp/opencode-desktop.deb \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends /tmp/opencode-desktop.deb \
+    && rm -f /tmp/opencode-desktop.deb \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install Salesforce CLI.
 RUN curl -fsSL https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-linux-x64.tar.xz -o /tmp/sf.tar.xz \
     && mkdir -p /opt/sf \

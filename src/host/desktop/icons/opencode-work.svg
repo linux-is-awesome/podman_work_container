@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- OpenCode logo mark from anomalyco/opencode brand assets (light-on-dark). -->
+  <circle cx="32" cy="32" r="27" fill="#1f1f1f"/>
+  <g transform="translate(14.4 8) scale(0.147)">
+    <path d="M180 240H60V120H180V240Z" fill="#eeeeee" fill-opacity="0.28"/>
+    <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#eeeeee"/>
+  </g>
+</svg>

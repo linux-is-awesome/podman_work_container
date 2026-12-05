@@ -5,7 +5,7 @@ set -euo pipefail
 source /usr/local/lib/work_container/src/host-podman-exec
 
 if [[ $# -lt 1 ]]; then
-  echo "Usage: work-container-app <google-chrome|firefox|vscode|vscode-work-alt|cursor|github-desktop|sf> [args...]" >&2
+  echo "Usage: work-container-app <google-chrome|firefox|vscode|vscode-work-alt|cursor|github-desktop|desktop-plus|opencode|sf> [args...]" >&2
   exit 1
 fi
 
@@ -60,6 +60,12 @@ case "${APP}" in
     ;;
   github-desktop|github)
     CMD=(github-desktop "$@")
+    ;;
+  desktop-plus)
+    CMD=(desktop-plus "$@")
+    ;;
+  opencode|opencode-desktop)
+    CMD=(opencode-desktop "$@")
     ;;
   sf|sfdx)
     CMD=(sf "$@")

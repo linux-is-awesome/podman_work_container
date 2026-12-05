@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OpenCode (Work)
+Comment=OpenCode Desktop from work_container
+Exec=__RUNNER_BIN__ opencode %F
+Icon=opencode-work
+Terminal=false
+Categories=Development;IDE;
+MimeType=inode/directory;
+StartupNotify=true
+StartupWMClass=ai.opencode.desktop

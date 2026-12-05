@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bind-mounted on /usr/local/bin/desktop-plus (see host-mounts).
+# Must exec the Electron binary, not /usr/bin/desktop-plus (symlink into this mount).
+exec /usr/lib/desktop-plus/desktop-plus \
+  --no-sandbox \
+  --disable-gpu-sandbox \
+  --ozone-platform=wayland \
+  "$@"
