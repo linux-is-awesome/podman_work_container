@@ -9,6 +9,10 @@ Order:
 Open workspaces come from each IDE's storage.json (backupWorkspaces / windowsState),
 not /proc cmdlines — Electron does not keep the folder path on the process argv.
 
+Silverblue: host home is dual-mounted at /var/home/<user> and /home/<user> (not a
+symlink). Paths are normalized /var/home/ → /home/ before matching so routes,
+Desktop paths, and IDE storage URIs agree.
+
 Config (container APP_HOME / XDG_CONFIG_HOME):
   ~/.config/work-editor-routing.conf
 
@@ -58,13 +62,21 @@ def config_path() -> Path:
     return xdg_config_home() / "work-editor-routing.conf"
 
 
+def fhs_home_path(path: Path) -> Path:
+    """Map Silverblue /var/home/<user>/... to /home/<user>/... for comparisons."""
+    parts = path.parts
+    if len(parts) >= 3 and parts[0] == "/" and parts[1] == "var" and parts[2] == "home":
+        return Path("/home").joinpath(*parts[3:])
+    return path
+
+
 def expand_route(raw: str) -> Path:
     raw = raw.strip()
     if raw == "~":
-        return host_home()
+        return fhs_home_path(host_home())
     if raw.startswith("~/"):
-        return (host_home() / raw[2:]).resolve()
-    return Path(raw).expanduser().resolve()
+        return fhs_home_path((host_home() / raw[2:]).resolve())
+    return fhs_home_path(Path(raw).expanduser().resolve())
 
 
 def load_routes() -> list[tuple[Path, str]]:
@@ -101,7 +113,7 @@ def resolve_target(arg: str) -> Path:
     if arg.startswith("file:"):
         parsed = urllib.parse.urlparse(arg)
         arg = urllib.parse.unquote(parsed.path)
-    return Path(arg).expanduser().resolve()
+    return fhs_home_path(Path(arg).expanduser().resolve())
 
 
 def path_covers(prefix: Path, target: Path) -> bool:
@@ -128,7 +140,7 @@ def uri_to_path(uri: str) -> Path | None:
     if not uri.startswith("/"):
         return None
     try:
-        return Path(uri).resolve()
+        return fhs_home_path(Path(uri).resolve())
     except OSError:
         return None
 
