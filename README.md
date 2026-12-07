@@ -42,7 +42,7 @@ Linux only (Debian/Ubuntu, Fedora/RHEL-family, Arch, Atomic/Silverblue). Rootful
 - **Network** — strongSwan IKEv2, IPv4-only kill-switch (IPv6 dropped), tinyproxy on host `127.0.0.1:3128`
 - **Browsers** — Google Chrome, Firefox ESR (host Wayland / GPU / Pulse)
 - **Editors** — VS Code (+ Work Alt), Cursor (+ `agent` CLI via `work-shell`), OpenCode Desktop
-- **Git clients** — GitHub Desktop, Desktop Plus
+- **Git client** — Desktop Plus
 - **Salesforce** — `sf` / `sfdx` host wrappers → container CLI
 - **Tooling** — mise, pipx, common agent CLIs (`rg`, `fd`, `jq`, …); LibreOffice headless (`soffice` + `python3-uno`) for spreadsheet recalc and office→PDF
 - **Desktop** — `.desktop` launchers + hicolor icons under `/usr/local`
@@ -66,7 +66,7 @@ cd podman_work_container
 1. **Configure VPN** — writes `config/vpn/vpn.env` (server, credentials). Needed before the container can reach the internet.
 2. **Build image** — cached build for day-to-day changes, or **build fresh** to re-fetch Chrome/Code/Cursor/`sf` with no cache.
 3. **Install/update system integration** — systemd unit, desktop launchers, PATH wrappers (`work-shell`, `sf`, …), sudoers for rootful Podman. Does not leave the container running.
-4. **Apps** (or desktop launchers / `work-shell`) — start the on-demand service and open Chrome, Firefox, VS Code, Cursor, OpenCode, GitHub Desktop / Desktop Plus, or `sf`.
+4. **Apps** (or desktop launchers / `work-shell`) — start the on-demand service and open Chrome, Firefox, VS Code, Cursor, OpenCode, Desktop Plus, or `sf`.
 
 Service start/stop/status are also in the menu when you want the tunnel without opening an app. Nothing starts at boot.
 
@@ -154,7 +154,7 @@ In that project’s `.vscode/settings.json`:
 </details>
 
 <details>
-<summary><strong>GitHub Desktop → Custom Editor router</strong></summary>
+<summary><strong>Desktop Plus → Custom Editor router</strong></summary>
 
 Set **Custom Editor** to `/usr/local/bin/work-editor-open` with argument `%TARGET_PATH%`.
 

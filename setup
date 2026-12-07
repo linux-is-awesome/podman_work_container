@@ -67,15 +67,18 @@ run_app() {
     cursor)
       run_cmd exec-in cursor "$@"
       ;;
-    github-desktop|github)
-      run_cmd exec-in github-desktop "$@"
+    desktop-plus)
+      run_cmd exec-in desktop-plus "$@"
+      ;;
+    opencode|opencode-desktop)
+      run_cmd exec-in opencode-desktop "$@"
       ;;
     sf|sfdx)
       run_cmd exec-in sf "$@"
       ;;
     *)
       echo "Unknown app: ${app}" >&2
-      echo "Supported apps: google-chrome, firefox, vscode, cursor, github-desktop, sf" >&2
+      echo "Supported apps: google-chrome, firefox, vscode, cursor, desktop-plus, opencode, sf" >&2
       exit 1
       ;;
   esac
@@ -87,7 +90,7 @@ print_help() {
   echo "${C_BOLD}Usage${C_RESET}"
   echo "  ./setup                  # interactive menu"
   echo "  ./setup <command> [args...]"
-  echo "  ./setup app <google-chrome|firefox|vscode|cursor|github-desktop|sf> [args...]"
+  echo "  ./setup app <google-chrome|firefox|vscode|cursor|desktop-plus|opencode|sf> [args...]"
   echo
   echo "${C_BOLD}Commands${C_RESET}"
   echo "  ${C_GREEN}build${C_RESET}           (cached; fast for Containerfile/config tests)"
@@ -102,14 +105,14 @@ print_help() {
   echo "  ${C_GREEN}service-stop${C_RESET}"
   echo "  ${C_GREEN}service-status${C_RESET}"
   echo "  ${C_GREEN}exec-in${C_RESET} <command> [args...]"
-  echo "  ${C_MAGENTA}app${C_RESET} <google-chrome|firefox|vscode|cursor|github-desktop|sf> [args...]"
+  echo "  ${C_MAGENTA}app${C_RESET} <google-chrome|firefox|vscode|cursor|desktop-plus|opencode|sf> [args...]"
   echo
   echo "${C_BOLD}Examples${C_RESET}"
   echo "  ./setup app google-chrome"
   echo "  ./setup app firefox"
   echo "  ./setup app vscode"
   echo "  ./setup app cursor"
-  echo "  ./setup app github-desktop"
+  echo "  ./setup app desktop-plus"
   echo "  ./setup app sf --version"
 }
 
@@ -154,7 +157,7 @@ ${C_BOLD}${C_MAGENTA}Apps${C_RESET}
   [11] Open Firefox
   [12] Open VS Code
   [13] Open Cursor
-  [14] Open GitHub Desktop
+  [14] Open Desktop Plus
   [15] Run Salesforce CLI (sf)
   [16] Run custom command in service (exec-in)
 
@@ -185,7 +188,7 @@ EOF
       11) run_app firefox; pause ;;
       12) run_app vscode; pause ;;
       13) run_app cursor; pause ;;
-      14) run_app github-desktop; pause ;;
+      14) run_app desktop-plus; pause ;;
       15)
         read -r -p "sf args (blank=--version): " sf_args
         if [[ -n "${sf_args}" ]]; then

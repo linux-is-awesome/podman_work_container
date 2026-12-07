@@ -6,5 +6,5 @@
 # VS Code / Cursor (Debian image → x-terminal-emulator)
 host-terminal /usr/bin/x-terminal-emulator
 
-# GitHub Desktop (first Linux shell probe)
+# Desktop apps that probe gnome-terminal before x-terminal-emulator
 host-terminal /usr/bin/gnome-terminal
