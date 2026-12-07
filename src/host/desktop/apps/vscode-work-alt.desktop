@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=VS Code (Work Alt)
+Name=Visual Studio Code (Work Alt)
 Comment=Alternate Visual Studio Code profile from work_container
 Exec=__RUNNER_BIN__ vscode-work-alt --new-window %F
 Icon=code-alt

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=VS Code (Work)
+Name=Visual Studio Code (Work)
 Comment=Visual Studio Code from work_container
 Exec=__RUNNER_BIN__ vscode --new-window %F
 Icon=code

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Cursor (Work)
-Comment=Cursor from work_container
+Name=Grok Build (Work)
+Comment=Grok Build from work_container
 Exec=__RUNNER_BIN__ cursor --classic %F
 Icon=cursor
 Terminal=false
