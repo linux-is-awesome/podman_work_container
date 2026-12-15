@@ -70,15 +70,12 @@ run_app() {
     desktop-plus)
       run_cmd exec-in desktop-plus "$@"
       ;;
-    opencode|opencode-desktop)
-      run_cmd exec-in opencode-desktop "$@"
-      ;;
     sf|sfdx)
       run_cmd exec-in sf "$@"
       ;;
     *)
       echo "Unknown app: ${app}" >&2
-      echo "Supported apps: google-chrome, firefox, vscode, cursor, desktop-plus, opencode, sf" >&2
+      echo "Supported apps: google-chrome, firefox, vscode, cursor, desktop-plus, sf" >&2
       exit 1
       ;;
   esac
@@ -90,7 +87,7 @@ print_help() {
   echo "${C_BOLD}Usage${C_RESET}"
   echo "  ./setup                  # interactive menu"
   echo "  ./setup <command> [args...]"
-  echo "  ./setup app <google-chrome|firefox|vscode|cursor|desktop-plus|opencode|sf> [args...]"
+  echo "  ./setup app <google-chrome|firefox|vscode|cursor|desktop-plus|sf> [args...]"
   echo
   echo "${C_BOLD}Commands${C_RESET}"
   echo "  ${C_GREEN}build${C_RESET}           (cached; fast for Containerfile/config tests)"
@@ -105,7 +102,7 @@ print_help() {
   echo "  ${C_GREEN}service-stop${C_RESET}"
   echo "  ${C_GREEN}service-status${C_RESET}"
   echo "  ${C_GREEN}exec-in${C_RESET} <command> [args...]"
-  echo "  ${C_MAGENTA}app${C_RESET} <google-chrome|firefox|vscode|cursor|desktop-plus|opencode|sf> [args...]"
+  echo "  ${C_MAGENTA}app${C_RESET} <google-chrome|firefox|vscode|cursor|desktop-plus|sf> [args...]"
   echo
   echo "${C_BOLD}Examples${C_RESET}"
   echo "  ./setup app google-chrome"

@@ -41,7 +41,7 @@ Linux only (Debian/Ubuntu, Fedora/RHEL-family, Arch, Atomic/Silverblue). Rootful
 
 - **Network** — strongSwan IKEv2, IPv4-only kill-switch (IPv6 dropped), tinyproxy on host `127.0.0.1:3128`
 - **Browsers** — Google Chrome, Firefox ESR (host Wayland / GPU / Pulse)
-- **Editors** — VS Code (+ Work Alt), Cursor (+ `agent` CLI via `work-shell`), OpenCode Desktop
+- **Editors** — VS Code (+ Work Alt), Cursor (+ `agent` CLI via `work-shell`)
 - **Git client** — Desktop Plus
 - **Salesforce** — `sf` / `sfdx` host wrappers → container CLI
 - **Tooling** — mise, pipx, common agent CLIs (`rg`, `fd`, `jq`, …); LibreOffice headless (`soffice` + `python3-uno`) for spreadsheet recalc and office→PDF
@@ -66,7 +66,7 @@ cd podman_work_container
 1. **Configure VPN** — writes `config/vpn/vpn.env` (server, credentials). Needed before the container can reach the internet.
 2. **Build image** — cached build for day-to-day changes, or **build fresh** to re-fetch Chrome/Code/Cursor/`sf` with no cache.
 3. **Install/update system integration** — systemd unit, desktop launchers, PATH wrappers (`work-shell`, `sf`, …), sudoers for rootful Podman. Does not leave the container running.
-4. **Apps** (or desktop launchers / `work-shell`) — start the on-demand service and open Chrome, Firefox, VS Code, Cursor, OpenCode, Desktop Plus, or `sf`.
+4. **Apps** (or desktop launchers / `work-shell`) — start the on-demand service and open Chrome, Firefox, VS Code, Cursor, Desktop Plus, or `sf`.
 
 Service start/stop/status are also in the menu when you want the tunnel without opening an app. Nothing starts at boot.
 
@@ -115,6 +115,8 @@ mise-export npm
 mise-export --list
 mise-export --remove npm
 ```
+
+**More CLIs via mise** (inside the container, persisted in APP_HOME): e.g. OpenCode (`mise use -g opencode@latest`; UI via the OpenCode VS Code extension) and other tools from the [mise registry](https://mise.jdx.dev/registry.html). Optional: `mise-export <name>` to run them from `host-shell`.
 
 **PyPI CLI apps** (same export path): mise installs them via the `pypi:` backend (pipx under the hood). Bare names are often not in mise’s registry — prefix with `pypi:`:
 

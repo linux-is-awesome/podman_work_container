@@ -33,10 +33,6 @@ add_host_mounts() {
     _mount_args+=("-v" "${runners_dir}/desktop-plus-work-open:/usr/local/bin/desktop-plus:ro")
   fi
 
-  if [[ -x "${runners_dir}/opencode-work-open" ]]; then
-    _mount_args+=("-v" "${runners_dir}/opencode-work-open:/usr/local/bin/opencode-desktop:ro")
-  fi
-
   # Host-open bridges (src/host/host-open/):
   # - bin/* → /usr/local/bin/<name> (executables only)
   # - apps/*.desktop → /usr/local/share/applications/

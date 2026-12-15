@@ -21,7 +21,6 @@ DESKTOP_FILES=(
   vscode-work-alt.desktop
   cursor-work.desktop
   desktop-plus-work.desktop
-  opencode-work.desktop
 )
 
 # Icon basenames must match Icon= in the desktop files (theme lookup names).
@@ -32,7 +31,6 @@ ICON_FILES=(
   code-alt.svg
   cursor.svg
   desktop-plus-work.svg
-  opencode-work.svg
 )
 
 mkdir -p "${TARGET_DIR}"
@@ -76,7 +74,7 @@ update-desktop-database "${TARGET_DIR}" >/dev/null 2>&1 || true
 echo "Desktop launchers installed (MIME handlers registered). Look for:"
 echo "- Google Chrome (Work) / Firefox (Work) — default browser candidates"
 echo "- VS Code (Work) / VS Code (Work Alt) / Cursor (Work) — default text editor candidates"
-echo "- Desktop Plus (Work) / OpenCode (Work)"
+echo "- Desktop Plus (Work)"
 echo "Pick them in Settings → Default Applications, or e.g.:"
 echo "  xdg-settings set default-web-browser google-chrome-work.desktop"
 echo "  xdg-mime default vscode-work.desktop text/plain"
