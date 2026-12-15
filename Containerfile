@@ -39,6 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libx11-6 \
     libreoffice-calc-nogui \
     libreoffice-writer-nogui \
+    less \
     lsof \
     python3-uno \
     mesa-va-drivers \
