@@ -41,7 +41,7 @@ Linux only (Debian/Ubuntu, Fedora/RHEL-family, Arch, Atomic/Silverblue). Rootful
 
 - **Network** — strongSwan IKEv2, IPv4-only kill-switch (IPv6 dropped), tinyproxy on host `127.0.0.1:3128`
 - **Browsers** — Google Chrome, Firefox ESR (host Wayland / GPU / Pulse)
-- **Editors** — VS Code (+ Work Alt), Cursor (+ `agent` CLI via `work-shell`)
+- **Editors** — VS Code (+ Work Alt), Cursor (Work)
 - **Git client** — Desktop Plus
 - **Salesforce** — `sf` / `sfdx` host wrappers → container CLI
 - **Tooling** — mise, pipx, common agent CLIs (`rg`, `fd`, `jq`, …); LibreOffice headless (`soffice` + `python3-uno`) for spreadsheet recalc and office→PDF
