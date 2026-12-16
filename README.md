@@ -180,7 +180,7 @@ Keys live under APP_HOME `~/.ssh`. The host `SSH_AUTH_SOCK` is forwarded so unlo
 ```bash
 work-shell
 work-shell sf org list
-work-shell agent --help
+work-shell rg --version
 ```
 
 **`sf` / `sfdx`** — same Salesforce CLI as inside the container, from any host directory that exists in the container:
