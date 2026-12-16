@@ -76,6 +76,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     firefox-esr \
     && ln -sf /usr/bin/fdfind /usr/local/bin/fd \
     && chmod u+s /usr/bin/ping \
+    && mkdir -p /usr/local/lib/work-container \
+    && cp -a /usr/bin/xdg-open /usr/local/lib/work-container/xdg-open \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Google Chrome from official repo.

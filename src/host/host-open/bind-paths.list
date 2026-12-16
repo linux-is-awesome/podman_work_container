@@ -8,3 +8,6 @@ host-terminal /usr/bin/x-terminal-emulator
 
 # Desktop apps that probe gnome-terminal before x-terminal-emulator
 host-terminal /usr/bin/gnome-terminal
+
+# Apps call /usr/bin/xdg-open directly (not /usr/local/bin)
+xdg-open /usr/bin/xdg-open

@@ -18,7 +18,7 @@ Rules:
 Before using these tools (especially with network), re-read Rules above.
 
 Tools:
-- host-file-manager <path>
+- host-xdg-open <path>
 - sf / sfdx
 - ngrok — tunnel a host port via this VPN (on host: work-ngrok <port>, work-ngrok auth <token>)
 - mise — prefer this for toolchains like Node.js, etc.

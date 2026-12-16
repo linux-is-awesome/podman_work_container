@@ -1,0 +1,53 @@
+#!/bin/sh
+# Container xdg-open: existing regular files → host default app; everything
+# that is a URL/scheme (http, mailto, tel, …) → stock script in the container.
+# (Debian script at /usr/local/lib/work-container/xdg-open; this file bind on /usr/bin/xdg-open.)
+set -eu
+
+STOCK=/usr/local/lib/work-container/xdg-open
+HOST_OPEN=/usr/local/bin/host-xdg-open
+
+for arg in "$@"; do
+  case "$arg" in
+    --help|--manual|--version)
+      exec "${STOCK}" "$@"
+      ;;
+  esac
+done
+
+url=
+for arg in "$@"; do
+  case "$arg" in
+    -*)
+      ;;
+    *)
+      url=$arg
+      break
+      ;;
+  esac
+done
+
+if [ -n "${url}" ]; then
+  case "${url}" in
+    http://*|https://*)
+      exec "${STOCK}" "$@"
+      ;;
+    file://*|file:*)
+      resolved=$(python3 -c 'import sys; from urllib.parse import unquote, urlparse; print(unquote(urlparse(sys.argv[1]).path))' "${url}")
+      if [ -f "${resolved}" ]; then
+        exec "${HOST_OPEN}" "${resolved}"
+      fi
+      ;;
+    [a-zA-Z][a-zA-Z0-9+.-]*:*)
+      # mailto, tel, sms, slack, magnet, … — never host.
+      exec "${STOCK}" "$@"
+      ;;
+    *)
+      if [ -f "${url}" ]; then
+        exec "${HOST_OPEN}" "${url}"
+      fi
+      ;;
+  esac
+fi
+
+exec "${STOCK}" "$@"

@@ -1,0 +1,61 @@
+#!/bin/sh
+# Open a local path with the host default app (host xdg-open via session bus).
+#
+# StartTransientUnit runs on the host (no SSH). Sources host-session-env on the host
+# before xdg-open so Flatpak/portal handlers work (same file host-shell dots after SSH).
+#
+# Used by inode/directory MIME (host-file-manager.desktop) and /usr/bin/xdg-open wrapper.
+set -eu
+
+if [ $# -lt 1 ] || [ -z "$1" ]; then
+  echo "usage: host-xdg-open <path-or-file-uri>" >&2
+  exit 1
+fi
+
+target=$1
+case "${target}" in
+  file://*)
+    target=$(python3 -c 'import sys; from urllib.parse import unquote, urlparse; print(unquote(urlparse(sys.argv[1]).path))' "${target}")
+    ;;
+esac
+
+if [ ! -e "${target}" ]; then
+  echo "host-xdg-open: not found: ${target}" >&2
+  exit 1
+fi
+
+target=$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "${target}")
+qtarget=$(python3 -c 'import shlex,sys; print(shlex.quote(sys.argv[1]))' "${target}")
+
+SESSION_ENV="/usr/local/lib/work_container/src/host-session-env"
+qsession=$(python3 -c 'import shlex,sys; print(shlex.quote(sys.argv[1]))' "${SESSION_ENV}")
+# Nested systemd-run matches host-shell -c (portal/Flatpak); direct xdg-open in the
+# transient unit alone is not enough for some host handlers (e.g. gThumb).
+inner=$(python3 -c 'import shlex,sys; print(shlex.quote("exec xdg-open " + shlex.quote(sys.argv[1])))' "${target}")
+cmd="if [ -f ${qsession} ]; then . ${qsession}; fi; exec systemd-run --user --quiet --collect --pipe -p KillMode=process bash -lc ${inner}"
+
+: "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
+: "${DBUS_SESSION_BUS_ADDRESS:=unix:path=${XDG_RUNTIME_DIR}/bus}"
+export XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
+
+unit="work-host-xdg-open-$$.service"
+
+exec busctl --user call \
+  org.freedesktop.systemd1 \
+  /org/freedesktop/systemd1 \
+  org.freedesktop.systemd1.Manager \
+  StartTransientUnit \
+  -- \
+  ssa\(sv\)a\(sa\(sv\)\) \
+  "${unit}" \
+  replace \
+  4 \
+  Description s "work-container host xdg-open" \
+  CollectMode s inactive-or-failed \
+  Environment as 4 \
+    "DISPLAY=${DISPLAY:-:0}" \
+    "WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}" \
+    "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}" \
+    "DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS}" \
+  ExecStart a\(sasb\) 1 /bin/bash 3 /bin/bash -lc "${cmd}" false \
+  0

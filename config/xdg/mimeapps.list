@@ -1,5 +1,5 @@
 # Container → host open bridges (see src/host/host-open/).
-# Add MIME / scheme handlers here as new host-open apps are introduced.
-# Keep http(s) out of this file so APP_HOME / BROWSER keep VPN Chrome.
+# Directories: host-file-manager.desktop below. Regular files: /usr/bin/xdg-open
+# wrapper → host-xdg-open (no per-MIME list). Keep http(s) out of this file.
 [Default Applications]
 inode/directory=host-file-manager.desktop
