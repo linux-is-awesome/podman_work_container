@@ -4,7 +4,7 @@
 # reach the host user-manager private socket from the container).
 #
 # Accepts common terminal CLIs (GHD, gnome-terminal, kgx, konsole, kitty, …)
-# and empty argv with spawn cwd (VS Code/Cursor Open in External Terminal).
+# and empty argv with spawn cwd (VS Code Open in External Terminal).
 # Opens a normal host shell, auto-runs work-shell, then returns to host bash
 # when work-shell exits. Optional -e/-x/-- command runs via work-shell first.
 #

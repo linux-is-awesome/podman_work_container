@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Desktop Plus (and similar) → Cursor or VS Code.
+"""Desktop Plus (and similar) → VS Code (or Code-Alt).
 
 Order:
   1. Running IDE that already has this path (or a parent folder) open — longest match wins
@@ -18,7 +18,7 @@ Config (container APP_HOME / XDG_CONFIG_HOME):
 
   Template: config/routing/work-editor-routing.conf
 
-Launches via /usr/bin/code, /usr/local/bin/code-alt, and /usr/bin/cursor (app-runners).
+Launches via /usr/bin/code and /usr/local/bin/code-alt (app-runners).
 """
 from __future__ import annotations
 
@@ -30,11 +30,6 @@ from pathlib import Path
 
 
 EDITORS = {
-    "cursor": {
-        "bin": Path("/usr/bin/cursor"),
-        "cmdline_markers": ("/usr/share/cursor/cursor", "/usr/bin/cursor"),
-        "app_config_dir": "Cursor",
-    },
     "code": {
         "bin": Path("/usr/bin/code"),
         "cmdline_markers": ("/usr/share/code/code", "/usr/bin/code"),
@@ -166,7 +161,7 @@ def editor_process_running(editor: str) -> bool:
 
 
 def open_folders_from_storage(editor: str) -> list[Path]:
-    """Folders currently tracked as open by Cursor/VS Code hot-exit state."""
+    """Folders currently tracked as open by VS Code hot-exit state."""
     storage = (
         xdg_config_home()
         / EDITORS[editor]["app_config_dir"]

@@ -25,9 +25,6 @@ add_host_mounts() {
     fi
   fi
 
-  if [[ -x "${runners_dir}/cursor-work-open" ]]; then
-    _mount_args+=("-v" "${runners_dir}/cursor-work-open:/usr/bin/cursor:ro")
-  fi
 
   if [[ -x "${runners_dir}/desktop-plus-work-open" ]]; then
     _mount_args+=("-v" "${runners_dir}/desktop-plus-work-open:/usr/local/bin/desktop-plus:ro")

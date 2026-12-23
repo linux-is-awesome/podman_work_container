@@ -22,7 +22,6 @@ require_container() {
 # --- static checks ---
 for f in host-podman-exec exec-in service-start install host-mounts resolve-paths \
   app-runners/chrome-work-open app-runners/vscode-work-open app-runners/vscode-work-alt-open \
-  app-runners/cursor-work-open \
   app-runners/desktop-plus-work-open wrappers/work-container-app; do
   bash -n "${HOST_SCRIPTS_DIR}/${f}" || { fail "syntax ${f}"; exit 1; }
 done
@@ -99,12 +98,12 @@ else
   pass "container BROWSER=/usr/local/bin/chrome-work-open"
 fi
 
-for dest in /usr/local/bin/chrome-work-open /usr/bin/google-chrome-stable /usr/bin/code /usr/bin/cursor /usr/local/bin/desktop-plus; do
+for dest in /usr/local/bin/chrome-work-open /usr/bin/google-chrome-stable /usr/bin/code /usr/local/bin/desktop-plus; do
   if ! sudo podman exec work_container test -e "${dest}"; then
     fail "missing mount ${dest}"
   fi
 done
-pass "chrome/code/cursor/desktop-plus bind mounts present"
+pass "chrome/code/desktop-plus bind mounts present"
 
 chrome_exec="$(sudo podman exec work_container grep -c 'exec /opt/google/chrome/chrome' /usr/local/bin/chrome-work-open 2>/dev/null || echo 0)"
 if [[ "${chrome_exec}" -lt 1 ]]; then

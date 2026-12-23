@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Watch APP_HOME/.sfdx org auth files for rewrite storms (SF VS Code/Cursor
-# extension bug after sleep: salesforcedx-vscode#8470). On storm, kill Code/Cursor
+# Watch APP_HOME/.sfdx org auth files for rewrite storms (SF VS Code extension
+# bug after sleep: salesforcedx-vscode#8470). On storm, kill Code
 # extension hosts by cmdline pattern (never cache PIDs) so Electron respawns them.
 set -euo pipefail
 
@@ -32,7 +32,6 @@ is_auth_file() {
 # Kill by live process cmdline each time — PIDs may change after respawn.
 kill_extension_hosts() {
   pkill -f '/usr/share/code/code.*--inspect-port=0' 2>/dev/null || true
-  pkill -f '/usr/share/cursor/cursor.*--inspect-port=0' 2>/dev/null || true
   pkill -f 'extensionHost' 2>/dev/null || true
 }
 
@@ -64,7 +63,7 @@ handle_storm() {
     return 0
   fi
   LAST_KILL_EPOCH="${now}"
-  echo "sfdx auth watch: rewrite storm on ${file} (${count} events / ${WINDOW_SECS}s); restarting Code/Cursor extension hosts"
+  echo "sfdx auth watch: rewrite storm on ${file} (${count} events / ${WINDOW_SECS}s); restarting VS Code extension hosts"
   kill_extension_hosts
 }
 

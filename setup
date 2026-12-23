@@ -64,9 +64,6 @@ run_app() {
     vscode|code)
       run_cmd exec-in code "$@"
       ;;
-    cursor)
-      run_cmd exec-in cursor "$@"
-      ;;
     desktop-plus)
       run_cmd exec-in desktop-plus "$@"
       ;;
@@ -75,7 +72,7 @@ run_app() {
       ;;
     *)
       echo "Unknown app: ${app}" >&2
-      echo "Supported apps: google-chrome, firefox, vscode, cursor, desktop-plus, sf" >&2
+      echo "Supported apps: google-chrome, firefox, vscode, desktop-plus, sf" >&2
       exit 1
       ;;
   esac
@@ -87,11 +84,11 @@ print_help() {
   echo "${C_BOLD}Usage${C_RESET}"
   echo "  ./setup                  # interactive menu"
   echo "  ./setup <command> [args...]"
-  echo "  ./setup app <google-chrome|firefox|vscode|cursor|desktop-plus|sf> [args...]"
+  echo "  ./setup app <google-chrome|firefox|vscode|desktop-plus|sf> [args...]"
   echo
   echo "${C_BOLD}Commands${C_RESET}"
   echo "  ${C_GREEN}build${C_RESET}           (cached; fast for Containerfile/config tests)"
-  echo "  ${C_GREEN}build-fresh${C_RESET}    (prune build cache + --no-cache; fresh Chrome/Code/Cursor/sf/…)"
+  echo "  ${C_GREEN}build-fresh${C_RESET}    (prune build cache + --no-cache; fresh Chrome/Code/sf/…)"
   echo "  ${C_GREEN}run${C_RESET} [version] [-- command...]"
   echo "  ${C_GREEN}install${C_RESET}"
   echo "  ${C_GREEN}ensure-host-deps${C_RESET} [--yes|--check]  (podman etc. for Debian/Fedora/Arch)"
@@ -102,13 +99,12 @@ print_help() {
   echo "  ${C_GREEN}service-stop${C_RESET}"
   echo "  ${C_GREEN}service-status${C_RESET}"
   echo "  ${C_GREEN}exec-in${C_RESET} <command> [args...]"
-  echo "  ${C_MAGENTA}app${C_RESET} <google-chrome|firefox|vscode|cursor|desktop-plus|sf> [args...]"
+  echo "  ${C_MAGENTA}app${C_RESET} <google-chrome|firefox|vscode|desktop-plus|sf> [args...]"
   echo
   echo "${C_BOLD}Examples${C_RESET}"
   echo "  ./setup app google-chrome"
   echo "  ./setup app firefox"
   echo "  ./setup app vscode"
-  echo "  ./setup app cursor"
   echo "  ./setup app desktop-plus"
   echo "  ./setup app sf --version"
 }
@@ -153,10 +149,9 @@ ${C_BOLD}${C_MAGENTA}Apps${C_RESET}
   [10] Open Google Chrome
   [11] Open Firefox
   [12] Open VS Code
-  [13] Open Cursor
-  [14] Open Desktop Plus
-  [15] Run Salesforce CLI (sf)
-  [16] Run custom command in service (exec-in)
+  [13] Open Desktop Plus
+  [14] Run Salesforce CLI (sf)
+  [15] Run custom command in service (exec-in)
 
 ${C_BOLD}${C_CYAN}Other${C_RESET}
   [h] Help
@@ -184,9 +179,8 @@ EOF
       10) run_app google-chrome; pause ;;
       11) run_app firefox; pause ;;
       12) run_app vscode; pause ;;
-      13) run_app cursor; pause ;;
-      14) run_app desktop-plus; pause ;;
-      15)
+      13) run_app desktop-plus; pause ;;
+      14)
         read -r -p "sf args (blank=--version): " sf_args
         if [[ -n "${sf_args}" ]]; then
           # shellcheck disable=SC2206
@@ -197,7 +191,7 @@ EOF
         fi
         pause
         ;;
-      16)
+      15)
         read -r -p "Command to run inside service: " cmdline
         if [[ -n "${cmdline}" ]]; then
           # shellcheck disable=SC2206

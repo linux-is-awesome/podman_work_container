@@ -95,13 +95,6 @@ RUN curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor
     && apt-get install -y --no-install-recommends code \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Cursor from official Anysphere repo.
-RUN curl -fsSL https://downloads.cursor.com/keys/anysphere.asc | gpg --dearmor -o /usr/share/keyrings/anysphere.gpg \
-    && echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/anysphere.gpg] https://downloads.cursor.com/aptrepo stable main" > /etc/apt/sources.list.d/cursor.list \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends cursor \
-    && rm -rf /var/lib/apt/lists/*
-
 # Install Desktop Plus (GitHub Desktop fork) from the official apt repo.
 RUN curl -fsSL https://gpg.desktop-plus.org/public.key | gpg --dearmor -o /usr/share/keyrings/desktop-plus.gpg \
     && echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/desktop-plus.gpg] https://apt.desktop-plus.org/ stable main" > /etc/apt/sources.list.d/desktop-plus.list \

@@ -3,7 +3,7 @@
 # host-mounts bind-mounts bin/<bin-name> onto each listed path.
 # Used when apps probe fixed binaries instead of MIME/desktop (e.g. terminals).
 
-# VS Code / Cursor (Debian image → x-terminal-emulator)
+# VS Code (Debian image → x-terminal-emulator)
 host-terminal /usr/bin/x-terminal-emulator
 
 # Desktop apps that probe gnome-terminal before x-terminal-emulator

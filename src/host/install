@@ -35,8 +35,6 @@ ensure_user_dirs() {
 
 install_agent_context() {
   local agents_src="${CONFIG_DIR}/agent/AGENTS.md"
-  local cursor_rule_src="${CONFIG_DIR}/agent/cursor-work-container.mdc"
-  local cursor_rules_dir="${HOME_STATE_APP_DIR}/.cursor/rules"
 
   if [[ ! -f "${agents_src}" ]]; then
     echo "Missing shipped agent briefing: ${agents_src}" >&2
@@ -44,10 +42,6 @@ install_agent_context() {
   fi
 
   cp "${agents_src}" "${HOME_STATE_APP_DIR}/AGENTS.md"
-  mkdir -p "${cursor_rules_dir}"
-  if [[ -f "${cursor_rule_src}" ]]; then
-    cp "${cursor_rule_src}" "${cursor_rules_dir}/work-container.mdc"
-  fi
 }
 
 ensure_built_image() {

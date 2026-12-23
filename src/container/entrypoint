@@ -309,7 +309,7 @@ fi
 vpn_watchdog "${VPN_READY}" &
 
 # SF extension auth rewrite storm after host sleep (salesforcedx-vscode#8470):
-# restart Code/Cursor extension hosts by cmdline pattern (no cached PIDs).
+# restart VS Code extension hosts by cmdline pattern (no cached PIDs).
 if [[ -x /usr/local/bin/work-container-sfdx-auth-watch ]]; then
   /usr/local/bin/work-container-sfdx-auth-watch &
 else
