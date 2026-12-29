@@ -14,7 +14,7 @@ Read this file before changing the project. Priority: current user instruction >
 - **No backward compatibility** unless the user asks in this session (no migration shims, dual paths, or old-name cleanup).
 - Keep project `src/host/{run,service-start,service-status}` aligned with installed `/usr/local/lib/work_container/src`.
 - Layout: `src/host/` (install/runtime, `app-runners/`, `wrappers/`, `desktop/`, `host-open/`), `src/container/` (image entrypoint; `COPY`’d), `src/dev/` (build/configure; project-only).
-- Config pattern: templates under `config/{vpn,proxy,shell,agent,xdg,routing,ssh}/` → runtime under `/etc/...` in the container (same as VPN), except `routing/` seeds APP_HOME `~/.config/` and `ssh/` seeds APP_HOME `~/.ssh/config` when missing. Passwd/group: mount a merge of `/etc` + `/usr/lib` when altfiles exist (Atomic stubs); otherwise `/etc` as-is — keeps `nobody`/`nogroup` for tinyproxy.
+- Config pattern: templates under `config/{vpn,proxy,shell,agent,xdg,routing,ssh}/` → runtime under `/etc/...` in the container (same as VPN), except `routing/` seeds APP_HOME `~/.config/`, `ssh/` seeds APP_HOME `~/.ssh/config`, and `agent/opencode/` seeds APP_HOME `~/.config/opencode/AGENTS.md` (pointing to `~/AGENTS.md`) when missing. Passwd/group: mount a merge of `/etc` + `/usr/lib` when altfiles exist (Atomic stubs); otherwise `/etc` as-is — keeps `nobody`/`nogroup` for tinyproxy.
 - Status = real runtime (socket/process/log), not configured-only. Logs: plain text, no custom bracket prefixes.
 - Say **image** (not archive). No new runtime deps unless requested.
 - Consistency changes: update code and this file in the same task.
@@ -27,7 +27,7 @@ Read this file before changing the project. Priority: current user instruction >
 - `resolve-paths`: project = `src/host/../../`; installed = `…/work_container` (sibling `config/`).
 - Container APP_HOME: `~/.containers/work_container/home` (`HOME`/`XDG_*`/`BROWSER`/`WORK_CONTAINER_HOST_HOME` set in `service-start`). Host home bind-mounted at its real path and, when that is not `/home/<user>` (e.g. Silverblue `/var/home/<user>`), also at `/home/<user>` so FHS paths work; service cwd = host home.
 - `exec-in` / `work-container-app` / `sf`: `--workdir "${PWD}"` (must exist in container). `work-shell`: same, else fall back to container `HOME`.
-- `config/agent/`: in-container `AGENTS.md`; install seeds APP_HOME `~/AGENTS.md`.
+- `config/agent/`: in-container `AGENTS.md` (including temp-file rules); install seeds APP_HOME `~/AGENTS.md`, and seeds OpenCode rules `config/agent/opencode/AGENTS.md` → APP_HOME `~/.config/opencode/AGENTS.md` when missing (referencing `~/AGENTS.md`).
 
 ## VPN / network / proxy
 

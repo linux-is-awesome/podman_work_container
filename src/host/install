@@ -44,6 +44,22 @@ install_agent_context() {
   cp "${agents_src}" "${HOME_STATE_APP_DIR}/AGENTS.md"
 }
 
+install_opencode_rules() {
+  local rules_src="${CONFIG_DIR}/agent/opencode/AGENTS.md"
+  local opencode_dir="${HOME_STATE_APP_DIR}/.config/opencode"
+  local rules_dst="${opencode_dir}/AGENTS.md"
+
+  if [[ ! -f "${rules_src}" ]]; then
+    echo "Missing shipped OpenCode rules: ${rules_src}" >&2
+    return 1
+  fi
+
+  [[ -f "${rules_dst}" ]] && return 0
+  mkdir -p "${opencode_dir}"
+  cp "${rules_src}" "${rules_dst}"
+  echo "Seeded OpenCode rules: ${rules_dst}"
+}
+
 ensure_built_image() {
   local latest_image
   latest_image="$(find_latest_image "${CONTAINERS_DIR}")"
@@ -251,6 +267,7 @@ sync_home_container_image
 install_runtime_bundle
 install_host_wrappers
 install_agent_context
+install_opencode_rules
 ensure_host_toolchain_bashrc_hook
 WORK_CONTAINER_RUNNER_BIN="${SYSTEM_RUNNER_BIN}" "${HOST_SCRIPTS_DIR}/install-desktop"
 install_sudoers_rule

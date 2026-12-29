@@ -7,6 +7,12 @@ You are in the work_container Podman container, not the bare host.
 - VPN kill-switch: egress only via tunnel; VPN down = no internet; IPv4-only
 - Git/SSH: keys in this HOME `~/.ssh`; host `SSH_AUTH_SOCK` caches unlocks for the session when a host agent/keyring is available
 
+Temporary files:
+- Put scratch files, browser profiles/user-data-dirs, caches, downloads, and build temp in `~/.cache/tmp/<unique>` (create the parent dir and clean up afterwards), not `/tmp` or `$XDG_RUNTIME_DIR`.
+- Via `host-shell`, the same rule applies under the host `$HOME` (`~/.cache/tmp/...`). Do not launch host Flatpak apps for headless experiments when container Chrome/Playwright can do the job.
+- Flatpak `/tmp` is private, backed by the 3.1G `/run/user/<uid>` tmpfs (`/run/user/<uid>/.flatpak/<app>/tmp`). Filling it breaks host Flatpak apps and Ptyxis/terminal shells. If a host Flatpak app must use a profile/data dir, put it under `~/.var/app/<app-id>/...` (host path; e.g. `~/.var/app/com.google.Chrome/cache/...`).
+- Kill background processes you start and remove temp dirs you created.
+
 Restricted tools (run on the host):
 Rules:
 1. Do not use these tools unless needed for the user's request.
