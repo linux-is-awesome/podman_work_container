@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ensure host packages needed for work_container (Podman rootful + storage helpers).
+# Ensure host packages needed for work_container (rootful Podman + OpenSSH server).
 # Usage:
 #   ensure-host-deps           # check; if missing and tty, prompt to install
 #   ensure-host-deps --yes     # install missing without prompt
@@ -94,28 +94,19 @@ require_sshd_pkg() {
 case "${FAMILY}" in
   debian)
     require_cmd_pkg podman podman
-    require_cmd_pkg newuidmap uidmap
-    require_cmd_pkg slirp4netns slirp4netns
-    require_cmd_pkg fuse-overlayfs fuse-overlayfs
     require_sshd_pkg openssh-server
     ;;
   fedora)
     require_cmd_pkg podman podman
-    require_cmd_pkg newuidmap shadow-utils
-    require_cmd_pkg slirp4netns slirp4netns
-    require_cmd_pkg fuse-overlayfs fuse-overlayfs
     require_sshd_pkg openssh-server
     ;;
   arch)
     require_cmd_pkg podman podman
-    require_cmd_pkg newuidmap shadow
-    require_cmd_pkg slirp4netns slirp4netns
-    require_cmd_pkg fuse-overlayfs fuse-overlayfs
     require_sshd_pkg openssh
     ;;
   *)
     echo "Unsupported or unknown distro (need Debian/Ubuntu, Fedora/RHEL, or Arch)." >&2
-    echo "Install manually: podman, newuidmap (uidmap/shadow-utils/shadow), slirp4netns, fuse-overlayfs, openssh server" >&2
+    echo "Install manually: podman, openssh server" >&2
     exit 1
     ;;
 esac
@@ -130,7 +121,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/host-sshd"
 
 finish_ok() {
-  echo "Host deps OK (${FAMILY}): podman, newuidmap, slirp4netns, fuse-overlayfs, openssh"
+  echo "Host deps OK (${FAMILY}): podman, openssh"
   if command -v getenforce >/dev/null 2>&1 && [[ "$(getenforce 2>/dev/null || true)" == "Enforcing" ]]; then
     echo "Note: SELinux is Enforcing; if rootful Podman hits denials, check audit logs / setsebool as needed."
   fi
@@ -195,7 +186,7 @@ esac
 
 # Re-check
 FAIL=0
-for cmd in podman newuidmap slirp4netns fuse-overlayfs; do
+for cmd in podman; do
   if ! need_cmd "${cmd}"; then
     echo "Still missing after install: ${cmd}" >&2
     FAIL=1
